@@ -1,0 +1,32 @@
+[
+  {
+    "year": 2015,
+    "mode": "submitted_date_first",
+    "count": 15,
+    "file": "submitted_date_first_2015.html.gz",
+    "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=%22quantum+error+correction%22&terms-0-field=title&date-filter_by=specific_year&date-year=2015&date-date_type=submitted_date_first&abstracts=hide&size=25",
+    "saved_at_utc": "2026-12-02T03:07:49.333085+00:00",
+    "http_status": 200,
+    "sha256_uncompressed": "b24a4ae061742ec738f370354e2242470cab620f6f7e0ae0ec53dd9f8aae7385"
+  },
+  {
+    "year": 2016,
+    "mode": "submitted_date_first",
+    "count": 22,
+    "file": "submitted_date_first_2016.html.gz",
+    "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=%22quantum+error+correction%22&terms-0-field=title&date-filter_by=specific_year&date-year=2016&date-date_type=submitted_date_first&abstracts=hide&size=25",
+    "saved_at_utc": "2026-12-02T03:09:35.545331+00:00",
+    "http_status": 200,
+    "sha256_uncompressed": "d49433d76c2d285c72c0137e7ebe13eb3a6aed80d8608f82490c0331d8060a72"
+  },
+  {
+    "year": 2021,
+    "mode": "submitted_date_first",
+    "count": 56,
+    "file": "submitted_date_first_2021.html.gz",
+    "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=%22quantum+error+correction%22&terms-0-field=title&date-filter_by=specific_year&date-year=2021&date-date_type=submitted_date_first&abstracts=hide&size=25",
+    "saved_at_utc": "2026-12-02T03:07:10.974998+00:00",
+    "http_status": 200,
+    "sha256_uncompressed": "9ec3c1a1c81f0b3ae3b9ea1ff991303980d2fbe0436b274136487cc6e8158aac"
+  }
+]

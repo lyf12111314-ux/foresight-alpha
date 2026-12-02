@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "quantum_error_correction_counts_20261202T030846Z_df61a1aa419f_48769407",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22quantum+error+correction%22+OR+%22quantum+error+correcting+code%22+OR+%22quantum+error+correcting+codes%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&group_by=publication_year",
+  "query_params": {
+    "filter": "title.search.exact:\"quantum error correction\" OR \"quantum error correcting code\" OR \"quantum error correcting codes\",type:article|review,publication_year:2015-2025",
+    "group_by": "publication_year"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:46.912582",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "df61a1aa419f8db3dd4b65a0f96648854e50a1a9ceeb890d7132a8222cc858ba",
+  "snapshot_path": "data/stage2_benchmark/raw/quantum_error_correction_counts_df61a1aa419f8db3.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/quantum_error_correction_counts_20261202T030846Z_df61a1aa419f_48769407.meta.json"
+}

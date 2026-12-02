@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "solid_state_battery_sample_20261202T030839Z_6e3d51a8c431_210cb9c6",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22solid+state+battery%22+OR+%22solid+state+batteries%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&sample=12&seed=2212&per_page=12&select=id%2Ctitle%2Cpublication_year%2Ctype",
+  "query_params": {
+    "filter": "title.search.exact:\"solid state battery\" OR \"solid state batteries\",type:article|review,publication_year:2015-2025",
+    "sample": 12,
+    "seed": 2212,
+    "per_page": 12,
+    "select": "id,title,publication_year,type"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:39.884855",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "6e3d51a8c431fa3700e16f5e7666394c832a82d47911cc88730b6c9630a719ed",
+  "snapshot_path": "data/stage2_benchmark/raw/solid_state_battery_sample_6e3d51a8c431fa37.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/solid_state_battery_sample_20261202T030839Z_6e3d51a8c431_210cb9c6.meta.json"
+}

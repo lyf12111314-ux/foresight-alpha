@@ -1,0 +1,174 @@
+topic,id,title,publication_year,type,relevance,review_note
+solid_state_battery,https://openalex.org/W4400685682,Ionic conductivity and microstructural characteristics of NASICON-type solid electrolyte Li1.3Al0.3Ti1.7(PO4)3 affected by synthesis and manufacturing processes for all solid-state battery,2024,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4401039981,Solid electrolyte-free electrode design for high energy density sulfide based all-solid-state-batteries,2024,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4404885608,Coordination‐Driven Crosslinking Electrolytes for Fast Lithium‐Ion Conduction and Solid‐State Battery Applications,2024,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4229450130,Surface Functionalization of LiNi 7.0 Co 0.15 Mn 0.15 O 2 with Fumed Li 2 ZrO 3 via a Cost‐Effective Dry‐Coating Process for Enhanced Performance in Solid‐State Batteries,2022,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4411924211,Innovative solid-state battery fabrication and interface engineering for sustainable transportation and green energy systems,2025,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4401647206,"Ultrafast High-Temperature Synthesis Propels the Full-Chain Development of All-Solid-State Batteries: From Material Preparation, Interface Optimization to Recycling",2024,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4414916070,All-climate all-solid-state batteries enabled by high-entropy amorphous oxyhalide solid electrolytes,2025,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W3184182462,A Surface Coordination Interphase Stabilizes a Solid‐State Battery,2021,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4308310218,Suppressing structural degradation of single crystal nickel-rich cathodes in PEO-based all-solid-state batteries: Mechanistic insight and performance,2022,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4410239926,Comprehensive Si Anode Design for Sulfide‐Based all‐Solid‐State Batteries: Insights into Si‐Electrolyte Synergy for Mitigating Contact Loss,2025,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W2805059532,Characterization of All Solid State Batteries with LiPON Thin Films Obtained with Different Substrates and RF Sputtering Times,2018,article,RELEVANT,标题与本主题检索范围相符
+solid_state_battery,https://openalex.org/W4389333894,Interface potentials inside solid-state batteries: Origins and implications,2023,article,RELEVANT,标题与本主题检索范围相符
+embodied_ai,https://openalex.org/W7220328187,"Cross-Modal World Modeling with HY-Himmel: Unifying Video, Text, and Sensor Streams for Embodied AI",2025,article,RELEVANT,标题与本主题检索范围相符
+embodied_ai,https://openalex.org/W4388944998,"Embodied AI in education: A review on the body, environment, and mind",2023,article,BORDERLINE,教育领域综述，主题相关但技术口径较宽
+embodied_ai,https://openalex.org/W4400459273,Teledrive: An Embodied AI Based Telepresence System,2024,article,RELEVANT,标题与本主题检索范围相符
+embodied_ai,https://openalex.org/W3175954300,Reversible Execution for Robustness in Embodied AI and Industrial Robots,2021,article,RELEVANT,标题与本主题检索范围相符
+embodied_ai,https://openalex.org/W4407368254,Towards Future Learning with Tangible and Embodied AI Workshops,2025,article,BORDERLINE,教育工作坊，主题相关但缺乏技术产出证据
+embodied_ai,https://openalex.org/W7108338004,Research on Low‑Altitude Embodied Artificial Intelligence‑Enabled Spectrum Management and Control Technology,2025,article,RELEVANT,标题与本主题检索范围相符
+embodied_ai,https://openalex.org/W4328007230,Scene Augmentation Methods for Interactive Embodied AI Tasks,2023,article,RELEVANT,标题与本主题检索范围相符
+embodied_ai,https://openalex.org/W4412107021,Efficient and Trustworthy Block Propagation for Blockchain-Enabled Mobile Embodied AI Networks: A Graph Resfusion Approach,2025,article,BORDERLINE,论文主体是通信网络中的区块传播
+embodied_ai,https://openalex.org/W4412722243,Aligning Cyber Space With Physical World: A Comprehensive Survey on Embodied AI,2025,article,RELEVANT,标题与本主题检索范围相符
+embodied_ai,https://openalex.org/W4411599731,Embodied AI-Enhanced Vehicular Networks: An Integrated Vision Language Models and Reinforcement Learning Method,2025,article,BORDERLINE,论文主体含车联网，需摘要确认具身应用深度
+embodied_ai,https://openalex.org/W4411399726,Athlete posture estimation and analysis based on embodied artificial intelligence,2025,article,RELEVANT,标题与本主题检索范围相符
+embodied_ai,https://openalex.org/W4415821143,An Embodied AI Empowered UaaS Framework Under Intelligent Transportation System,2025,article,BORDERLINE,论文主体是智能交通服务框架
+llm_agent,https://openalex.org/W4407127924,Interacting Large Language Model Agents. Bayesian Social Learning Based Interpretable Models,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W4417248883,DanceAgent: Dance Movement Refinement With LLM Agent,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W4416689954,Large Language Model Agents for Adaptive Traffic Signal Control: A Simulation Case Study in Nairobi,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W7169731679,Process-Aware LLM-Agent Scaffolds for Metric-Based Microservice Root-Cause Analysis with Evidence-Trace Scoring,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W7114803710,An LLM agent-based framework for analytical characterization of Nash equilibria,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W7219122263,Agentic Pipeline Operations: LLM Agents for CI/CD Failure Triage and Remediation under Human-in-the-Loop Guardrails,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W4412463926,The potential and challenges of large language model agent systems in chemical process simulation: from automated modeling to intelligent design,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W4410951249,Toward LLM-agent-based modeling of transportation systems: A conceptual framework,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W4409361577,Artificial intelligence orchestration for text-based ultrasonic simulation via self-review by multi-large language model agents,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W4413801638,MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W7171354831,RUNBOOK GROUNDED LLM AGENTS FOR OPERATIONS: A FRAMEWORK FOR PRODUCTION SAFE AUTOMATED INCIDENT RESPONSE,2025,article,RELEVANT,标题与本主题检索范围相符
+llm_agent,https://openalex.org/W4413968229,SELA: Smart Edge LLM Agent to Optimize Response Trade-offs of AI Assistants,2025,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W3008036647,Incorporating self-assembled silane-crosslinked carbon dots into perovskite solar cells to improve efficiency and stability,2020,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W4386982874,Design of optimized photonic-structure and analysis of adding a SiO2 layer on the parallel CH3NH3PbI3/CH3NH3SnI3 perovskite solar cells,2023,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W2939511821,Materials and structures for the electron transport layer of efficient and stable perovskite solar cells,2019,review,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W4404170230,Humidity resistive coating strategy of perovskite film for cost-effective perovskite solar cells,2024,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W4400988852,Tailoring p-Type Charge-Transfer-Doped Hole Transport Layer for All-Inorganic CsPbBr3 Perovskite Solar Cells,2024,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W4238758348,Enhanced Lifetime and Photostability with Low‐Temperature Mesoporous ZnTiO3/Compact SnO2Electrodes in Perovskite Solar Cells,2019,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W4401908456,Gold nanorods as performance enhancers in planar perovskite solar cells: A numerical study,2024,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W4283659538,Asymmetrical Single Crystals Containing Tilted Ruddlesden–Popper Phases for Efficient Perovskite Solar Cells,2022,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W2195817825,SiO 2 /TiO 2 based hollow nanostructures as scaffold layers and Al-doping in the electron transfer layer for efficient perovskite solar cells,2016,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W2344807325,Tailoring of Electron-Collecting Oxide Nanoparticulate Layer for Flexible Perovskite Solar Cells,2016,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W4404602110,Multifunctional Regulation of Chemical Bath Deposition Based SnO 2 for Efficient Perovskite Solar Cells,2024,article,RELEVANT,标题与本主题检索范围相符
+perovskite_solar,https://openalex.org/W4414867318,Designing transparent conducting electrodes to enhance the performance of large-area perovskite solar cells,2025,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W2790147584,Surface-Potential-Based Silicon Carbide Power MOSFET Model for Circuit Simulation,2018,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W2613350384,A SiC Power MOSFET Loss Model Suitable for High-Frequency Applications,2017,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W4393069148,Modeling of Charge-to-Breakdown with an Electron Trapping Model for Analysis of Thermal Gate Oxide Failure Mechanism in SiC Power MOSFETs,2024,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W4416366619,Virtual Dissection of Void in Solder Joints and the Impact of R DS(on) on the Reliability Performance of SiC Power MOSFETs,2025,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W2398814459,Avalanche Capabilities of Commercial 1200 V 4H-SiC Power MOSFETs,2016,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W3212230904,A New Analog Behavioral SPICE Macro Model with Thermal and Self-Heating effects for Silicon Carbide Power MOSFETs,2015,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W2898089728,Investigations on the Degradations of Double-Trench SiC Power MOSFETs Under Repetitive Avalanche Stress,2018,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W2726238649,Investigation on damaged planar-oxide of 1200 V SiC power MOSFETs in non-destructive short-circuit operation,2017,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W2612302597,Performance Evaluation and Expected Challenges of Silicon Carbide Power MOSFETs for High Voltage Applications,2017,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W4297474455,A New Cell Topology for 4H-SiC Planar Power MOSFETs for High-Frequency Switching,2022,article,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W4289550453,A Critical Review on Reliability and Short Circuit Robustness of Silicon Carbide Power MOSFETs,2022,review,RELEVANT,标题与本主题检索范围相符
+sic_power,https://openalex.org/W3168854508,Recent review on failures in silicon carbide power MOSFETs,2021,review,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W2313722324,Biotechnology and synthetic biology approaches for metabolic engineering of bioenergy crops,2016,review,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W7203791618,"Pharmaceutical Biotechnology beyond Platform Optimism: A Conceptual Review of Synthetic Biology, Cell Engineering, and Scalable Bioprocessing",2025,article,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W2767093061,Multi-timescale analysis of a metabolic network in synthetic biology: a kinetic model for 3-hydroxypropionic acid production via beta-alanine,2017,article,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W4412943004,Revolutionizing Caffeic Acid Production: Advanced Microbial Metabolic Engineering and Synthetic Biology Approaches,2025,review,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W2990963764,Where will synthetic biology take cell & gene therapy?,2019,article,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W4389547418,"Scientists’ Views on the Ethics, Promises and Practices of Synthetic Biology: A Qualitative Study of Australian Scientific Practice",2023,article,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W4409557261,Enhancing the physiological characteristics of chimeric antigen receptor natural killer cells by synthetic biology,2025,review,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W4312782817,Historical Perspective of Synthetic Biology in Food Production,2022,article,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W1771886792,Landauer in the Age of Synthetic Biology: Energy Consumption and Information Processing in Biochemical Networks,2016,article,BORDERLINE,跨信息热力学，标题与技术主题边界较宽
+synthetic_biology,https://openalex.org/W3009922224,Chromosome-free bacterial cells are safe and programmable platforms for synthetic biology,2020,article,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W3214208653,Synthetic Biology Brings Programmability to Drug Programs,2021,article,RELEVANT,标题与本主题检索范围相符
+synthetic_biology,https://openalex.org/W2935512930,Progress in improving photosynthetic efficiency by synthetic biology,2017,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W3129026422,Development of Practical Brain-Computer Interface Systems Based on Steady-State Visual Evoked Potential for Patients with Locked-in State,2016,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W4413030895,Optogenetics and Brain-Computer Interface: A New Path towards High-Precision Auditory Reconstruction,2025,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W4391777564,"Person, or property? Brain-Computer Interface technology and the law",2024,article,BORDERLINE,法律视角，关联主题但非技术研究
+brain_computer_interface,https://openalex.org/W2901100936,Dynamics of the Cortical Motor Representation of the Extensor Digitorum Communis Muscle after Motor Imagery Training Using a Brain–Computer Interface: a Controlled Study,2018,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W4391477557,An overview of the emotional brain-computer interface,2024,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W2902913884,A Comprehensive Comparison Between Steady-State Visual Evoked Potentials Frequency Estimation Methods in Brain-Computer Interface With The Minimum Number of EEG Channels,2018,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W2805125633,Self-induced emotions as alternative paradigm for driving brain–computer interfaces,2018,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W4414776486,TSFNet: Temporal-Spatial Fusion Network for Hybrid Brain-Computer Interface,2025,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W2462503287,Future of Social Network with Collaboration of Cloud Computing and Brain Computer Interface,2016,article,BORDERLINE,跨云计算及社交网络场景
+brain_computer_interface,https://openalex.org/W7216297426,Designing A Brain-Computer Interface For Paralyzed Patients,2025,article,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W3202811270,Cognitive and Affective Brain–Computer Interfaces for Improving Learning Strategies and Enhancing Student Capabilities: A Systematic Literature Review,2021,review,RELEVANT,标题与本主题检索范围相符
+brain_computer_interface,https://openalex.org/W3047423662,A hybrid brain-computer interface for closed-loop position control of a robot arm,2020,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W2963127785,Quantum error correction: an introductory guide,2019,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W3011328405,Error-transparent operations on a logical qubit protected by quantum error correction,2020,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W4312080207,Entanglement recovery in noisy binary quantum information protocols via three-qubit quantum error correction codes,2023,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W2568874597,"Entanglement renormalization, quantum error correction, and bulk causality",2017,article,BORDERLINE,理论物理中的纠错应用，技术口径较宽
+quantum_error_correction,https://openalex.org/W2244054763,Quantum error correction for a subgroup of the Pauli group using higher rank numerical range,2015,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W3216405184,Optimal universal quantum error correction via bounded reference frames,2022,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W4390227380,Fault-tolerant measurement-free quantum error correction with multiqubit gates,2023,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W2768052613,Cosmological constant as quantum error correction from generalized gauge invariance in double field theory,2024,article,BORDERLINE,理论物理中的纠错类比，技术口径较宽
+quantum_error_correction,https://openalex.org/W1969427634,Characterization of quantum dynamics using quantum error correction,2015,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W3162726843,Sampling-based quasiprobability simulation for fault-tolerant quantum error correction on the surface codes under coherent noise,2021,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W2797549298,Fault-tolerant quantum error correction for Steane’s seven-qubit color code with few or no extra qubits,2020,article,RELEVANT,标题与本主题检索范围相符
+quantum_error_correction,https://openalex.org/W3196370019,All-optical cat-code quantum error correction,2022,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W4415755846,Overview of Liquid Cooling Technology Development in Data Centers,2025,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W4409012110,Artificial intelligence-enabled predictive energy saving planning of liquid cooling system for data centers,2025,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W2953691849,Thermal Analysis of Cold Plate for Direct Liquid Cooling of High Performance Servers,2019,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W4405995502,A Review of Non-Uniform Load Distribution and Solutions in Data Centers: Micro-Scale Liquid Cooling and Large-Scale Air Cooling,2025,review,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W4287722448,Energy efficient data center liquid cooling with geothermal enhancement,2023,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W4391055444,Comparative study for waste heat recovery in immersion cooling data centers with district heating and organic Rankine cycle (ORC),2024,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W3108899735,System-level experimental investigations of the direct immersion cooling data center units with thermodynamic and thermoeconomic assessments,2020,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W4408482851,A comprehensive review of cold plate liquid cooling technology for data centers,2025,review,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W3134782978,Evaluation and Optimization of a Two-Phase Liquid-Immersion Cooling System for Data Centers,2021,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W4403265626,Study on the operation strategy of the water cooling system in the single-phase immersion cooling data center considering cooling tower performance,2024,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W3214533481,Numerical simulation of the single-phase immersion cooling process using a dielectric fluid in a data server,2021,article,RELEVANT,标题与本主题检索范围相符
+liquid_server_cooling,https://openalex.org/W4403909477,Experimental study of the performance of liquid cooling tank used for single-phase immersion cooling data center,2024,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4417066431,Atomic layer deposition enabled hydrophilic treatment of PTFE separators for intermediate temperature alkaline water electrolysis,2025,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4322629956,Effect of Fe on Calcined Ni(OH)2 Anode in Alkaline Water Electrolysis,2023,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4283585366,β-FeOOH nanorod as a highly active and durable self-repairing anode catalyst for alkaline water electrolysis powered by renewable energy,2022,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4404582739,Coupling Joule Heating with Vibration Ball Milling for Synthesizing Carbon-Supported Ni100–xFex Nanoparticles Achieving Efficient Oxygen Evolution and Alkaline Water Electrolysis,2024,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4406819545,Rapid synthesis of PtRu nanoparticles on aniline-modified SWNTs in EMSI engineering for enhanced alkaline water electrolysis,2025,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4396610290,An aqueous Zn-polyoxometalate battery for decoupled hydrogen production from alkaline water electrolysis,2024,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4312473351,One step electrochemical fabrication of high performance Ni@Fe-doped Ni(oxy)hydroxide anode for practical alkaline water electrolysis,2022,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4378741510,Model-Based Analysis and Optimization of Pressurized Alkaline Water Electrolysis Powered by Renewable Energy,2023,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4409716039,Bimetallic hydroxysulfide nanoarray electrode enables high-current-density oxygen evolution in alkaline water electrolyzer,2025,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W2883052525,Blend membranes of polybenzimidazole and an anion exchange ionomer (FAA3) for alkaline water electrolysis: Improved alkaline stability and conductivity,2018,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W4415295549,Boosting Green Hydrogen Production—Energy Savings in Alkaline Water Electrolysis Using Synergy of Magnetic Field and In Situ Activation of Electrodes,2025,article,RELEVANT,标题与本主题检索范围相符
+alkaline_electrolyzer,https://openalex.org/W3056024204,A Study on the Analysis of Safety Standard and Evaluation of Safety Performance for the 5 Nm3/hr Class Alkaline Water Electrolysis System,2018,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W3134032288,Combined Density Functional Theory and Molecular Dynamics Simulations To Investigate the Effects of Quantum and Double-Layer Capacitances in Functionalized Graphene as the Electrode Material of Aqueous-Based Supercapacitors,2021,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W3005875790,Reduced graphene oxide/gallium nitride nanocomposites for supercapacitor applications,2020,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W4416795413,Redox-active organic molecule non-covalently functionalized three-dimensional graphene aerogel for high-performance supercapacitors,2025,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W4385597706,Boosting activity on copper functionalized biomass graphene by coupling nanocrystalline Nb2O5 as impressive rate capability for supercapacitor and outstanding catalytic activity for oxygen reduction,2023,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W3038108915,Three-dimensional Porous Graphene/Polyaniline Hybrids for High Performance Supercapacitor Electrodes,2020,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W4408916548,Biocompatible platinum-silver nanoparticles decorated graphene composite for printed supercapacitor with wide potential window operates in human sweat and serum,2025,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W2073412652,Nitrogen-doped porous graphene–activated carbon composite derived from “bucky gels” for supercapacitors,2015,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W2569197658,3D architecture of a graphene/CoMoO4 composite for asymmetric supercapacitors usable at various temperatures,2017,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W2908715180,Porous Graphene-Carbon Nanotube Scaffolds for Fiber Supercapacitors,2019,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W4378228858,Honeycomb graphene–polyaniline nanocomposites as novel electrode materials for high-performance supercapacitors,2023,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W4404772141,Electrochemical Evaluation of Redox Active Cobalt‐Oxyquinolinate Complex Layered on Reduced Graphene Oxide for Hybrid Supercapacitor Application,2024,article,RELEVANT,标题与本主题检索范围相符
+graphene_supercapacitor,https://openalex.org/W3128561377,Honeycomb-like mesoporous all-carbon graphene-based fiber for flexible supercapacitor application: Effect of spacers,2021,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W2330536798,"Comparative Analysis of Properties and Microstructure of the Plastically Deformed Alloy Inconel®718, Manufactured by Plastic Working and Direct Metal Laser Sintering",2016,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W2755539631,"A Lightweight, Wideband, Dual-Circular-Polarized Waveguide Cavity Array Designed With Direct Metal Laser Sintering Considerations",2017,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W2896043816,Dimensional Accuracy of a Product Built Using Direct Metal Laser Sintering,2018,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W2281325720,PRODUCTION OF PROTOTYPE PARTS USING DIRECT METAL LASER SINTERING TECHNOLOGY,2015,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W2911189743,An Analysis of the Surface Geometric Structure and Geometric Accuracy of Cylindrical Gear Teeth Manufactured with the Direct Metal Laser Sintering (DMLS) Method,2019,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W4415304355,From Root Canal to Royal Finish—A Direct Metal Laser Sintering Metal-ceramic Solution for Endodontically Treated Teeth: A Prosthodontic Perspective,2025,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W4395052068,The effect of ceramic bonder on shear bond strength at the metal-ceramic interface in casted and direct metal laser sintering cobalt–chromium alloy – An in vitro study,2024,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W2719248591,Osseointegration of Coarse and Fine Textured Implants Manufactured by Electron Beam Melting and Direct Metal Laser Sintering,2017,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W4388096142,On direct metal laser sintering of functional prototype- X and R- chart and analysis of process capability,2023,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W4405676298,Prosthodontic rehabilitation of mandibular discontinuity post-luminal type ameloblastoma using direct metal laser-sintering printed preci-vertix attachment and cast partial denture—A case report,2023,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W2603050756,Influence of the Direct Metal Laser Sintering Process on the Fatigue Behavior of the Ti6Al4V Alloy,2017,article,RELEVANT,标题与本主题检索范围相符
+metal_sls,https://openalex.org/W4389374840,Direct Metal Laser Sintering – Possibility of Application in Production Process,2018,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W4412722319,Game Theory and Trust Management Driven Dynamic Proof-of-Work Blockchain Consensus Algorithm for Securing Internet of Vehicles,2025,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W3045430915,Improving Transaction Speed and Scalability of Blockchain Systems via Parallel Proof of Work,2020,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W4200275265,From Work to Proof of Work: Meaning and Value after Blockchain,2021,article,BORDERLINE,劳动价值研究，非共识技术研究
+blockchain_pow,https://openalex.org/W2891067152,A Proof of Work: Securing Majority-Attack in Blockchain Using Machine Learning and Algorithmic Game Theory,2018,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W3186946486,Comparative Study of Proof of Work (PoW) and Delegated Proof of Stake (DPoS) Blockchain Consensus Algorithm,2021,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W2968475864,A flexible method to defend against computationally resourceful miners in blockchain proof of work,2019,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W4362470496,Impact of Proof of Work (PoW)-Based Blockchain Applications on the Environment: A Systematic Review and Research Agenda,2023,review,BORDERLINE,环境影响研究，关联应用但非共识方法
+blockchain_pow,https://openalex.org/W3174571013,Implementasi Teknologi Blockchain Proof of Work Pada Penelusuran Supply Chain Produk Komputer,2021,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W2988586458,"MWPoW: Multiple Winners Proof of Work Protocol, a Decentralisation Strengthened Fast-Confirm Blockchain Protocol",2019,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W4414717138,Optimizing Proof-of-Work for Secure Health Data Blockchain Using Compute Unified Device Architecture,2025,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W4390881672,Empirical risk analysis of mining a Proof-of-Work blockchain,2024,article,RELEVANT,标题与本主题检索范围相符
+blockchain_pow,https://openalex.org/W3026851420,Hyperparameter Optimization Using Sustainable Proof of Work in Blockchain,2020,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W2782594397,Coupling plasmonic nanoparticles with TiO2 nanotube photonic crystals for enhanced dye-sensitized solar cells performance,2018,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W4401048532,Rutile-phased Titanium Dioxide (TiO2) Microstructures by Hydrothermal Method for Dye-Sensitized Solar Cell (DSSC),2019,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W3019797957,Biomass-derived carbon boosted catalytic properties of tungsten-based nanohybrids for accelerating the triiodide reduction in dye-sensitized solar cells,2020,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W2926814250,Performance of TiO2 Based Dye-Sensitized Solar Cells Fabricated Using Coomassie Brilliant Blue in Acetonitrile Solution,2019,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W4297143969,"ZnO/g-C3N4 heterostructures: Synthesis, characterization and application as photoanode in dye sensitized solar cells",2022,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W2792786873,Novel Imidazole Substituted Bodipy-Based Organic Sensitizers in Dye-Sensitized Solar Cells,2018,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W3133257368,Comparison in optoelectronic properties of triphenylamine-imidazole or imidazole as donor for dye-sensitized solar cell: theoretical approach,2021,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W2772875032,Computational study of the effect of spinorbit coupling on photo-physical properties of metal complex for dye sensitized solar cell,2017,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W2343613198,"2,3-Dipentyldithieno[3,2-f:2′,3′-h]quinoxaline-Based Organic Dyes for Efficient Dye-Sensitized Solar Cells: Effect of π-Bridges and Electron Donors on Solar Cell Performance",2015,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W2595105554,Conjugation Effects of Styryl Versus Heterocyclic π -Linker on Triphenylamine-based Dyes in Dye-sensitized Solar Cells,2017,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W4405873438,Influence of blocking layer on Hf and V doped perovskite structured SrSnO3 for highly efficient dye-sensitized solar cells,2024,article,RELEVANT,标题与本主题检索范围相符
+dye_sensitized_solar,https://openalex.org/W2743636598,Carbon quantum dot tailored counter electrode for 7.01%-rear efficiency in a bifacial dye-sensitized solar cell,2017,article,RELEVANT,标题与本主题检索范围相符
+vr_headset_optics,https://openalex.org/W2537129093,Intraoperative Subcortical Electrical Mapping of the Optic Tract in Awake Surgery Using a Virtual Reality Headset,2016,article,OFF_TOPIC,optic 指人体视神经束，与头显光学设计无关
+vr_headset_optics,https://openalex.org/W4210499720,"Optical design and pupil swim analysis of a compact, large EPD and immersive VR head mounted display",2022,article,RELEVANT,标题与本主题检索范围相符
+vr_headset_optics,https://openalex.org/W3155471430,Development of Optical Films Based on Head-Mounted Display to Compensate for Gender Differences in Color Temperature of VR,2021,article,RELEVANT,标题与本主题检索范围相符
+vr_headset_optics,https://openalex.org/W2914479796,Miniaturization design of head-mounted display optical system based on double threshold method for virtual reality,2019,article,RELEVANT,标题与本主题检索范围相符
+vr_headset_optics,https://openalex.org/W4396708353,Design for a virtual reality head-mounted display with holographic pancake optics,2024,article,RELEVANT,标题与本主题检索范围相符

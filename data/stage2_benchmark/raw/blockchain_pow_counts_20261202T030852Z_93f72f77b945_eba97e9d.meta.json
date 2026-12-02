@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "blockchain_pow_counts_20261202T030852Z_93f72f77b945_eba97e9d",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22proof+of+work%22+AND+%28%22blockchain%22+OR+%22bitcoin%22%29%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&group_by=publication_year",
+  "query_params": {
+    "filter": "title.search.exact:\"proof of work\" AND (\"blockchain\" OR \"bitcoin\"),type:article|review,publication_year:2015-2025",
+    "group_by": "publication_year"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:52.919244",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "93f72f77b94597ea1aab01e0d3df90b501e8d50e8d7646ed6fcb77c789bdb0e5",
+  "snapshot_path": "data/stage2_benchmark/raw/blockchain_pow_counts_93f72f77b94597ea.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/blockchain_pow_counts_20261202T030852Z_93f72f77b945_eba97e9d.meta.json"
+}

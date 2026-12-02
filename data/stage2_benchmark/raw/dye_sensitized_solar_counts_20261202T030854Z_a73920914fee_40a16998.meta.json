@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "dye_sensitized_solar_counts_20261202T030854Z_a73920914fee_40a16998",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22dye+sensitized+solar+cell%22+OR+%22dye+sensitized+solar+cells%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&group_by=publication_year",
+  "query_params": {
+    "filter": "title.search.exact:\"dye sensitized solar cell\" OR \"dye sensitized solar cells\",type:article|review,publication_year:2015-2025",
+    "group_by": "publication_year"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:54.032817",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "a73920914feeb95cdd79cb37f281175c173fef176a0a7b41ab40e5b30b127626",
+  "snapshot_path": "data/stage2_benchmark/raw/dye_sensitized_solar_counts_a73920914feeb95c.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/dye_sensitized_solar_counts_20261202T030854Z_a73920914fee_40a16998.meta.json"
+}

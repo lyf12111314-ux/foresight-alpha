@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "sic_power_sample_20261202T030844Z_d6e5d91cad96_21c01ffe",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%28%22silicon+carbide%22+OR+%22SiC%22%29+AND+%28%22power+MOSFET%22+OR+%22power+MOSFETs%22%29%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&sample=12&seed=2212&per_page=12&select=id%2Ctitle%2Cpublication_year%2Ctype",
+  "query_params": {
+    "filter": "title.search.exact:(\"silicon carbide\" OR \"SiC\") AND (\"power MOSFET\" OR \"power MOSFETs\"),type:article|review,publication_year:2015-2025",
+    "sample": 12,
+    "seed": 2212,
+    "per_page": 12,
+    "select": "id,title,publication_year,type"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:44.304802",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "d6e5d91cad967d450eaadea62d4700747468acbecc309c4d0c755a0304b194f7",
+  "snapshot_path": "data/stage2_benchmark/raw/sic_power_sample_d6e5d91cad967d45.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/sic_power_sample_20261202T030844Z_d6e5d91cad96_21c01ffe.meta.json"
+}

@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "alkaline_electrolyzer_sample_20261202T030849Z_dce350b87141_1257ae93",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22alkaline+water+electrolysis%22+OR+%22alkaline+water+electrolyzer%22+OR+%22alkaline+water+electrolyser%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&sample=12&seed=2212&per_page=12&select=id%2Ctitle%2Cpublication_year%2Ctype",
+  "query_params": {
+    "filter": "title.search.exact:\"alkaline water electrolysis\" OR \"alkaline water electrolyzer\" OR \"alkaline water electrolyser\",type:article|review,publication_year:2015-2025",
+    "sample": 12,
+    "seed": 2212,
+    "per_page": 12,
+    "select": "id,title,publication_year,type"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:49.590454",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "dce350b87141d8ddd5555ca64be12b426e9a1e7addc4ad6cb6689bf605e62c0a",
+  "snapshot_path": "data/stage2_benchmark/raw/alkaline_electrolyzer_sample_dce350b87141d8dd.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/alkaline_electrolyzer_sample_20261202T030849Z_dce350b87141_1257ae93.meta.json"
+}

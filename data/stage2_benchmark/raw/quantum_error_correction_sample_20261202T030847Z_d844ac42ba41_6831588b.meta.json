@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "quantum_error_correction_sample_20261202T030847Z_d844ac42ba41_6831588b",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22quantum+error+correction%22+OR+%22quantum+error+correcting+code%22+OR+%22quantum+error+correcting+codes%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&sample=12&seed=2212&per_page=12&select=id%2Ctitle%2Cpublication_year%2Ctype",
+  "query_params": {
+    "filter": "title.search.exact:\"quantum error correction\" OR \"quantum error correcting code\" OR \"quantum error correcting codes\",type:article|review,publication_year:2015-2025",
+    "sample": 12,
+    "seed": 2212,
+    "per_page": 12,
+    "select": "id,title,publication_year,type"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:47.459450",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "d844ac42ba419cd094692eb4586bf460f1fcebcde9f9bbe5d0f43858a73428d4",
+  "snapshot_path": "data/stage2_benchmark/raw/quantum_error_correction_sample_d844ac42ba419cd0.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/quantum_error_correction_sample_20261202T030847Z_d844ac42ba41_6831588b.meta.json"
+}

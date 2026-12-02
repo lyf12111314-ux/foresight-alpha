@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "vr_headset_optics_counts_20261202T030855Z_5f241404543e_e8b16b9c",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%28%22virtual+reality%22+OR+%22VR%22%29+AND+%28%22head+mounted+display%22+OR+%22headset%22%29+AND+%28%22optic%22+OR+%22optics%22+OR+%22lens%22+OR+%22lenses%22+OR+%22optical%22%29%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&group_by=publication_year",
+  "query_params": {
+    "filter": "title.search.exact:(\"virtual reality\" OR \"VR\") AND (\"head mounted display\" OR \"headset\") AND (\"optic\" OR \"optics\" OR \"lens\" OR \"lenses\" OR \"optical\"),type:article|review,publication_year:2015-2025",
+    "group_by": "publication_year"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:55.062921",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "5f241404543e86d3c81125db91d9693f504358dafc805c7da2d30b42518619ed",
+  "snapshot_path": "data/stage2_benchmark/raw/vr_headset_optics_counts_5f241404543e86d3.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/vr_headset_optics_counts_20261202T030855Z_5f241404543e_e8b16b9c.meta.json"
+}
