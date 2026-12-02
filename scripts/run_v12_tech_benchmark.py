@@ -61,6 +61,41 @@ def split(panel, origin, horizon, label_lag=0):
     return train, test
 
 
+def fit_fold(train, test, horizon, features=FEATURES):
+    x_train, x_test = train[features], test[features]
+    ridge = make_pipeline(StandardScaler(), Ridge(alpha=1.0))
+    ridge.fit(x_train, train.actual)
+    # Poisson rate with base count + 1 as an exposure. This fits the
+    # smoothed terminal count while making log rate the growth target.
+    poisson = make_pipeline(StandardScaler(), PoissonRegressor(alpha=0.1, max_iter=1000))
+    exposure = train.base_count + 1
+    poisson.fit(x_train, (train.target_count + 1) / exposure,
+                poissonregressor__sample_weight=exposure)
+    forecaster = LightGBMGrowthForecaster()
+    fitted = forecaster.fit_experimental(
+        x_train, {horizon: train.actual.to_numpy()}, dataset_version=ELIGIBILITY.value,
+    )
+    if fitted["model_stage"] != "EXPERIMENTAL" or fitted["is_verified"]:
+        raise RuntimeError("Unexpected LightGBM experiment status")
+    # Use the fitted regressor on the same feature vector, preserving
+    # log units and avoiding the production growth-multiple rounding.
+    regressor = forecaster.models[horizon]
+    estimates = {
+        "zero": np.zeros(len(test)),
+        "trend_1y": test.velocity_1y * horizon,
+        "trend_3y": test.velocity_3y * horizon,
+        "ridge": ridge.predict(x_test),
+        "poisson": np.log(poisson.predict(x_test)),
+        "lightgbm": regressor.predict(x_test.to_numpy()),
+    }
+    if not all(np.isfinite(values).all() for values in estimates.values()):
+        raise ValueError("Nonfinite forecast")
+    splitting_trees = sum(
+        tree["num_leaves"] > 1 for tree in regressor.booster_.dump_model()["tree_info"]
+    )
+    return estimates, splitting_trees
+
+
 def walk_forward(panel, features=FEATURES, label_lag=0, origins=ORIGINS):
     predictions, folds = [], []
     for horizon in HORIZONS:
@@ -78,36 +113,8 @@ def walk_forward(panel, features=FEATURES, label_lag=0, origins=ORIGINS):
             if status != "SCORED":
                 continue
 
-            x_train, x_test = train[features], test[features]
-            ridge = make_pipeline(StandardScaler(), Ridge(alpha=1.0))
-            ridge.fit(x_train, train.actual)
-            # Poisson rate with base count + 1 as an exposure. This fits the
-            # smoothed terminal count while making log rate the growth target.
-            poisson = make_pipeline(StandardScaler(), PoissonRegressor(alpha=0.1, max_iter=1000))
-            exposure = train.base_count + 1
-            poisson.fit(x_train, (train.target_count + 1) / exposure,
-                        poissonregressor__sample_weight=exposure)
-            forecaster = LightGBMGrowthForecaster()
-            fitted = forecaster.fit_experimental(
-                x_train, {horizon: train.actual.to_numpy()}, dataset_version=ELIGIBILITY.value,
-            )
-            if fitted["model_stage"] != "EXPERIMENTAL" or fitted["is_verified"]:
-                raise RuntimeError("Unexpected LightGBM experiment status")
-            # Use the fitted regressor on the same feature vector, preserving
-            # log units and avoiding the production growth-multiple rounding.
-            regressor = forecaster.models[horizon]
-            estimates = {
-                "zero": np.zeros(len(test)),
-                "trend_1y": test.velocity_1y * horizon,
-                "trend_3y": test.velocity_3y * horizon,
-                "ridge": ridge.predict(x_test),
-                "poisson": np.log(poisson.predict(x_test)),
-                "lightgbm": regressor.predict(x_test.to_numpy()),
-            }
-            if not all(np.isfinite(values).all() for values in estimates.values()):
-                raise ValueError("Nonfinite forecast")
-            folds[-1]["lightgbm_splitting_trees"] = sum(
-                tree["num_leaves"] > 1 for tree in regressor.booster_.dump_model()["tree_info"]
+            estimates, folds[-1]["lightgbm_splitting_trees"] = fit_fold(
+                train, test, horizon, features,
             )
             keys = ["topic", "cohort", "origin", "horizon", "target_year", "actual"]
             for model, values in estimates.items():

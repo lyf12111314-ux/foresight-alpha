@@ -112,3 +112,19 @@ def test_extended_years_score_earlier_origins_without_future_training(counts):
         build_panel(counts, years=(2014, 2016, 2017, 2018))
     payload = {"meta": {"count": 1, "groups_count": 1}, "group_by": [{"key": "2014", "count": 1}]}
     assert annual_counts(payload, years=(2014, *YEARS))[2014] == 1
+
+
+def test_prospective_fit_works_without_target_year(counts, monkeypatch):
+    from scripts import freeze_v12_prospective as prospective
+
+    monkeypatch.setattr(prospective.source, "TOPICS", dict.fromkeys(counts.topic.unique()))
+    monkeypatch.setattr(prospective.followup, "YEARS", YEARS)
+    truncated = counts[counts.year <= 2022]
+    forecasts, features, training, folds = prospective.forecast(truncated, 2022, (1, 3))
+    assert len(forecasts) == 2 * 6 * len(MODELS)
+    assert forecasts.target_status.eq("NOT_MATURED").all()
+    assert features.actual.isna().all()
+    assert training.target_year.max() == 2022
+    assert {fold["horizon"] for fold in folds} == {1, 3}
+    with pytest.raises(ValueError, match="stop exactly"):
+        prospective.forecast(counts, 2022, (1, 3))
