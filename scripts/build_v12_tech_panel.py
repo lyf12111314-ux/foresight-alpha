@@ -42,19 +42,19 @@ def request_params(query):
     }
 
 
-def annual_counts(payload):
+def annual_counts(payload, years=YEARS):
     """A missing year is zero only after the complete response reconciles."""
     groups = payload["group_by"]
     meta = payload["meta"]
     counts = {}
     for group in groups:
         year, count = int(group["key"]), group["count"]
-        if year not in YEARS or year in counts or type(count) is not int or count < 0:
+        if year not in years or year in counts or type(count) is not int or count < 0:
             raise ValueError(f"Invalid annual group: {group}")
         counts[year] = count
     if len(groups) != meta["groups_count"] or sum(counts.values()) != meta["count"]:
         raise ValueError("Incomplete OpenAlex year groups")
-    return {year: counts.get(year, 0) for year in YEARS}
+    return {year: counts.get(year, 0) for year in years}
 
 
 def read_snapshot(meta):

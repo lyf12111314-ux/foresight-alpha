@@ -98,3 +98,17 @@ def test_arxiv_count_requires_exact_query_echo():
         parse_count(html, 2021, "submitted_date")
     with pytest.raises(ValueError, match="result header"):
         parse_count(html.replace(b"Showing", b"Server error"), 2021, "submitted_date_first")
+
+
+def test_extended_years_score_earlier_origins_without_future_training(counts):
+    extra = counts[counts.year == 2015].assign(year=2014)
+    panel = build_panel(pd.concat([extra, counts]), years=(2014, *YEARS))
+    forecasts, folds = walk_forward(panel, origins=(2018, 2019, 2020))
+    assert set(forecasts.query("horizon == 1").origin) == {2018, 2019, 2020}
+    assert set(forecasts.query("horizon == 3").origin) == {2020}
+    assert (folds.dropna(subset=["max_train_target_year"]).max_train_target_year <=
+            folds.dropna(subset=["max_train_target_year"]).origin).all()
+    with pytest.raises(ValueError, match="consecutive"):
+        build_panel(counts, years=(2014, 2016, 2017, 2018))
+    payload = {"meta": {"count": 1, "groups_count": 1}, "group_by": [{"key": "2014", "count": 1}]}
+    assert annual_counts(payload, years=(2014, *YEARS))[2014] == 1

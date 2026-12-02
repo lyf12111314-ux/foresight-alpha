@@ -19,7 +19,9 @@ FEATURES = ["log_volume", "velocity_1y", "velocity_3y", "acceleration"]
 MODELS = ("zero", "trend_1y", "trend_3y", "ridge", "poisson", "lightgbm")
 
 
-def build_panel(counts):
+def build_panel(counts, years=YEARS):
+    if len(years) < 4 or tuple(years) != tuple(range(years[0], years[-1] + 1)):
+        raise ValueError("Expected at least four consecutive observation years")
     if counts.empty or set(counts.historical_eligibility) != {ELIGIBILITY.value}:
         raise ValueError("Expected nonempty current-snapshot counts")
     if counts.duplicated(["topic", "year"]).any():
@@ -30,10 +32,10 @@ def build_panel(counts):
     rows = []
     for topic, group in counts.groupby("topic"):
         history = group.set_index("year").sort_index()
-        if tuple(history.index) != YEARS:
+        if tuple(history.index) != tuple(years):
             raise ValueError(f"{topic}: incomplete annual series")
         logs = np.log1p(history.papers_count)
-        for year in YEARS[3:]:
+        for year in years[3:]:
             velocity = logs[year] - logs[year - 1]
             for horizon in HORIZONS:
                 target_year = year + horizon
@@ -59,10 +61,10 @@ def split(panel, origin, horizon, label_lag=0):
     return train, test
 
 
-def walk_forward(panel, features=FEATURES, label_lag=0):
+def walk_forward(panel, features=FEATURES, label_lag=0, origins=ORIGINS):
     predictions, folds = [], []
     for horizon in HORIZONS:
-        for origin in ORIGINS:
+        for origin in origins:
             train, test = split(panel, origin, horizon, label_lag)
             status = "SCORED"
             if test.empty:
