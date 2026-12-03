@@ -5,7 +5,7 @@ import hashlib
 import json
 import shutil
 import subprocess
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from importlib.metadata import version
 from pathlib import Path
 
@@ -14,7 +14,35 @@ import pandas as pd
 from scripts import build_v12_tech_panel as source
 from scripts import run_v12_tech_benchmark as benchmark
 from scripts import run_v12_window_query_followup as followup
-from src.ingestion.openalex import OpenAlexCollector
+
+
+PILOT_ORIGIN = 2025
+STANDARD_ORIGIN = 2026
+FORECAST_HORIZON = 3
+REGISTERED = {
+    (PILOT_ORIGIN, FORECAST_HORIZON): 2028,
+    (STANDARD_ORIGIN, FORECAST_HORIZON): 2029,
+}
+
+
+def availability_window(year):
+    """Half-open UTC window after six calendar months of indexing."""
+    start = date(year + 1, 7, 1)
+    return start, start + timedelta(days=7)
+
+
+def issue_window(origin, mode):
+    if (origin, mode) == (PILOT_ORIGIN, "DELAYED_ORIGIN_PILOT"):
+        return date(2026, 12, 2), date(2026, 12, 3)
+    if (origin, mode) == (STANDARD_ORIGIN, "STANDARD_PROSPECTIVE"):
+        return availability_window(origin)
+    raise ValueError("Origin and mode are outside the registered forecast batches")
+
+
+def require_issue_window(origin, mode, timestamp):
+    start, end = issue_window(origin, mode)
+    if not start <= timestamp.astimezone(timezone.utc).date() < end:
+        raise ValueError(f"Freeze is outside the registered UTC issue window [{start}, {end})")
 
 
 def forecast(counts, origin, horizons):
@@ -48,13 +76,13 @@ def forecast(counts, origin, horizons):
 
 
 def capture_counts(output, origin):
-    collector = OpenAlexCollector(snapshot_dir=str(output / "raw"))
+    collector = followup.openalex_collector(output / "raw")
     manifest, rows = [], []
     years = tuple(range(followup.YEARS[0], origin + 1))
     endpoint = f"{collector.base_url}/works"
     for topic, (cohort, query) in source.TOPICS.items():
         params = followup.request_params("counts", query, (years[0], years[-1]))
-        response, status, error = collector.fetch_raw_with_audit(endpoint, params=params)
+        response, status, error = followup.fetch_openalex(collector, endpoint, params)
         meta = collector.save_raw_response_snapshot(
             snapshot_dir=collector.snapshot_dir, request_url=endpoint, query_params=params,
             http_status=status, raw_bytes=response.content if response is not None else None,
@@ -73,12 +101,10 @@ def capture_counts(output, origin):
 
 def freeze(output, origin, horizons, protocol, evidence=None):
     started = datetime.now(timezone.utc)
-    if origin >= started.year:
-        raise ValueError("The origin year must be a completed UTC calendar year")
-    if any((origin + h, 1, 1) < (started.year, started.month, started.day) for h in horizons):
-        raise ValueError("Target year has started before the current UTC day")
-    if not evidence and (started.year, started.month, started.day) != (origin + 1, 1, 1):
-        raise ValueError("Standard capture is scheduled for UTC January 1 after the origin")
+    if tuple(horizons) != (FORECAST_HORIZON,):
+        raise ValueError("Only the three-year horizon is registered for prospective issuance")
+    mode = "DELAYED_ORIGIN_PILOT" if evidence else "STANDARD_PROSPECTIVE"
+    require_issue_window(origin, mode, started)
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True).strip():
         raise ValueError("Commit the experiment source before freezing predictions")
     output.mkdir(parents=True, exist_ok=False)
@@ -107,12 +133,11 @@ def freeze(output, origin, horizons, protocol, evidence=None):
         followup.write_csv(frame, output / f"{name}.csv")
     (output / "input_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     sealed = datetime.now(timezone.utc)
-    if sealed.date() != started.date():
-        raise RuntimeError("Capture and sealing crossed the UTC issue date")
+    require_issue_window(origin, mode, sealed)
     lock = {
         "issued_at_utc": sealed.isoformat(), "freeze_started_at_utc": started.isoformat(),
         "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-        "mode": "DELAYED_ORIGIN_PILOT" if evidence else "STANDARD_PROSPECTIVE",
+        "mode": mode,
         "historical_eligibility": source.ELIGIBILITY.value,
         "target_status": "NOT_MATURED",
         "origin": origin, "horizons": list(horizons), "topics": len(source.TOPICS),
@@ -127,7 +152,7 @@ def freeze(output, origin, horizons, protocol, evidence=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", type=int, required=True)
-    parser.add_argument("--horizons", type=int, nargs="+", choices=(1, 3), required=True)
+    parser.add_argument("--horizons", type=int, nargs="+", choices=(FORECAST_HORIZON,), required=True)
     parser.add_argument("--evidence", type=Path, help="Frozen V1.2 expanded panel evidence for delayed pilot")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--protocol", type=Path, required=True)

@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import os
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote, quote_plus
 
 import pandas as pd
 
@@ -50,16 +52,36 @@ def request_params(kind, query, bounds):
     return params
 
 
+def openalex_collector(snapshot_dir):
+    collector = OpenAlexCollector(snapshot_dir=str(snapshot_dir))
+    if key := os.getenv("OPENALEX_API_KEY"):
+        collector.session.params["api_key"] = key
+    return collector
+
+
+def fetch_openalex(collector, endpoint, params):
+    response, status, error = collector.fetch_raw_with_audit(endpoint, params=params)
+    key = collector.session.params.get("api_key")
+    if key:
+        forms = {key, quote(key, safe=""), quote_plus(key, safe="")}
+        if error:
+            for form in forms:
+                error = error.replace(form, "[redacted]")
+        if response is not None and any(form.encode() in response.content for form in forms):
+            return None, status, error or "OpenAlex response echoed its API key"
+    return response, status, error
+
+
 def collect(output):
     manifest_path = output / "manifest.json"
     if manifest_path.exists():
         raise ValueError("Choose a fresh directory for live collection")
-    collector = OpenAlexCollector(snapshot_dir=str(output / "raw"))
+    collector = openalex_collector(output / "raw")
     endpoint = f"{collector.base_url}/works"
     manifest = []
     for topic, variant, kind, query, bounds in queries():
         params = request_params(kind, query, bounds)
-        response, status, error = collector.fetch_raw_with_audit(endpoint, params=params)
+        response, status, error = fetch_openalex(collector, endpoint, params)
         meta = collector.save_raw_response_snapshot(
             snapshot_dir=collector.snapshot_dir, request_url=endpoint, query_params=params,
             http_status=status, raw_bytes=response.content if response is not None else None,

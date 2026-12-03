@@ -3,7 +3,7 @@
 import argparse
 import hashlib
 import json
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -11,10 +11,8 @@ import pandas as pd
 
 from scripts import build_v12_tech_panel as source
 from scripts import run_v12_tech_benchmark as benchmark
-from scripts.run_v12_window_query_followup import write_csv
-from src.ingestion.openalex import OpenAlexCollector
-
-REGISTERED = {(2025, 3): 2028, (2026, 1): 2027, (2026, 3): 2029}
+from scripts.freeze_v12_prospective import FORECAST_HORIZON, REGISTERED, availability_window, require_issue_window
+from scripts.run_v12_window_query_followup import fetch_openalex, openalex_collector, write_csv
 
 
 def sha256(path):
@@ -40,12 +38,15 @@ def load_frozen(package, expected_sha256, horizon):
         if not path.is_relative_to(package.resolve()) or sha256(path) != expected:
             raise ValueError(f"Frozen file mismatch: {name}")
     year = REGISTERED.get((lock["origin"], horizon))
-    if not year or horizon not in lock["horizons"]:
+    if not year or lock["horizons"] != [FORECAST_HORIZON]:
         raise ValueError("Horizon is outside the registered forecast batches")
-    expected_issue = (("DELAYED_ORIGIN_PILOT", date(2026, 12, 2)) if lock["origin"] == 2025
-                      else ("STANDARD_PROSPECTIVE", date(2027, 1, 1)))
-    if (lock["mode"], utc_timestamp(lock["issued_at_utc"]).date()) != expected_issue:
-        raise ValueError("Freeze is outside the registered batch issue date")
+    issued_at = utc_timestamp(lock["issued_at_utc"])
+    require_issue_window(lock["origin"], lock["mode"], issued_at)
+    if lock["mode"] == "STANDARD_PROSPECTIVE":
+        started_at = utc_timestamp(lock["freeze_started_at_utc"])
+        require_issue_window(lock["origin"], lock["mode"], started_at)
+        if started_at > issued_at:
+            raise ValueError("Freeze started after its stated issue time")
     predictions = pd.read_csv(package / "predictions.csv").query("horizon == @horizon").copy()
     keys = {(topic, model) for topic in source.TOPICS for model in benchmark.MODELS}
     if (len(predictions) != len(keys) or set(zip(predictions.topic, predictions.model)) != keys
@@ -60,11 +61,6 @@ def load_frozen(package, expected_sha256, horizon):
     return predictions, year
 
 
-def window(year):
-    start = date(year + 1, 7, 1)
-    return start, start + timedelta(days=7)
-
-
 def request_map(year):
     return {
         topic: {"filter": f"title.search.exact:{query},type:article|review,publication_year:{year}",
@@ -75,7 +71,7 @@ def request_map(year):
 
 def read_labels(directory, year, as_of=None):
     expected = request_map(year)
-    start, end = window(year)
+    start, end = availability_window(year)
     as_of = as_of or datetime.now(timezone.utc)
     results = []
     for path in (directory / "raw").glob("*.meta.json"):
@@ -99,18 +95,18 @@ def read_labels(directory, year, as_of=None):
 
 
 def collect_labels(directory, year, captured):
-    collector = OpenAlexCollector(snapshot_dir=str(directory / "raw"))
+    collector = openalex_collector(directory / "raw")
     endpoint = f"{collector.base_url}/works"
-    start, end = window(year)
+    start, end = availability_window(year)
     for topic, params in request_map(year).items():
         if topic in captured:
             continue
         now = datetime.now(timezone.utc).date()
         if not start <= now < end:
             break
-        response, status, error = collector.fetch_raw_with_audit(endpoint, params=params)
+        response, status, error = fetch_openalex(collector, endpoint, params)
         payload = response.content if response is not None else None
-        if payload is not None:
+        if status == 200 and error is None and payload is not None:
             try:
                 source.annual_counts(json.loads(payload), years=(year,))
             except (KeyError, TypeError, ValueError) as exc:
@@ -142,7 +138,7 @@ def evaluate(package, expected_sha256, horizon, directory, collect=False):
     if directory.resolve().is_relative_to(package.resolve()):
         raise ValueError("Use a label directory outside the frozen prediction package")
     predictions, year = load_frozen(package, expected_sha256, horizon)
-    start, end = window(year)
+    start, end = availability_window(year)
     today = datetime.now(timezone.utc).date()
     if today < start:
         raise ValueError(f"Label window has not opened. First UTC date: {start}")
@@ -173,7 +169,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package", type=Path, required=True)
     parser.add_argument("--freeze-sha256", required=True)
-    parser.add_argument("--horizon", type=int, choices=(1, 3), required=True)
+    parser.add_argument("--horizon", type=int, choices=(FORECAST_HORIZON,), required=True)
     parser.add_argument("--labels", type=Path, required=True)
     parser.add_argument("--collect", action="store_true")
     args = parser.parse_args()

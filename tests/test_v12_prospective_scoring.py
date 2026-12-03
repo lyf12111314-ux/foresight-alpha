@@ -4,11 +4,14 @@ import hashlib
 import json
 from datetime import date, datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 import pytest
 
+from scripts import freeze_v12_prospective as prospective
+from scripts import run_v12_window_query_followup as followup
 from scripts import score_v12_prospective as evaluation
 from scripts.run_v12_tech_benchmark import MODELS
 
@@ -53,7 +56,7 @@ def test_preregistered_dates_and_no_early_score(tmp_path, frozen, monkeypatch):
 
     monkeypatch.setattr(evaluation, "datetime", StudyClock)
     package, digest = frozen
-    assert evaluation.window(2028) == (date(2029, 7, 1), date(2029, 7, 8))
+    assert prospective.availability_window(2028) == (date(2029, 7, 1), date(2029, 7, 8))
     with pytest.raises(ValueError, match="has not opened"):
         evaluation.evaluate(package, digest, 3, tmp_path / "label", collect=True)
     assert not (tmp_path / "label").exists()
@@ -107,5 +110,132 @@ def test_late_issue_is_not_the_registered_batch(frozen):
     lock = json.loads(lock_file.read_text())
     lock["issued_at_utc"] = "2026-12-03T00:00:00+00:00"
     lock_file.write_text(json.dumps(lock))
-    with pytest.raises(ValueError, match="issue date"):
+    with pytest.raises(ValueError, match="issue window"):
         evaluation.load_frozen(package, evaluation.sha256(lock_file), 3)
+
+
+@pytest.mark.parametrize(("stamp", "allowed"), [
+    ("2027-06-30T23:59:59+00:00", False),
+    ("2027-07-01T00:00:00+00:00", True),
+    ("2027-07-07T23:59:59+00:00", True),
+    ("2027-07-08T00:00:00+00:00", False),
+])
+def test_standard_issue_boundaries_match_freeze_and_scoring(frozen, stamp, allowed):
+    package, _ = frozen
+    rows = pd.read_csv(package / "predictions.csv").assign(origin=2026, target_year=2029)
+    rows.to_csv(package / "predictions.csv", index=False)
+    lock_file = package / "freeze_manifest.json"
+    lock = json.loads(lock_file.read_text())
+    lock.update(origin=2026, mode="STANDARD_PROSPECTIVE", issued_at_utc=stamp, freeze_started_at_utc=stamp)
+    lock["files_sha256"]["predictions.csv"] = evaluation.sha256(package / "predictions.csv")
+    lock_file.write_text(json.dumps(lock))
+
+    def issue():
+        prospective.require_issue_window(2026, "STANDARD_PROSPECTIVE", datetime.fromisoformat(stamp))
+
+    def load():
+        return evaluation.load_frozen(package, evaluation.sha256(lock_file), 3)
+
+    if allowed:
+        issue()
+        assert load()[1] == 2029
+    else:
+        with pytest.raises(ValueError, match="issue window"):
+            issue()
+        with pytest.raises(ValueError, match="issue window"):
+            load()
+
+
+def test_standard_has_only_future_three_year_target():
+    assert prospective.REGISTERED == {(2025, 3): 2028, (2026, 3): 2029}
+    assert prospective.availability_window(2026) == (date(2027, 7, 1), date(2027, 7, 8))
+    assert prospective.availability_window(2029) == (date(2030, 7, 1), date(2030, 7, 8))
+
+
+def test_500_html_keeps_http_error(tmp_path, monkeypatch):
+    class StudyClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2029, 7, 1, tzinfo=timezone.utc)
+
+    monkeypatch.setattr(evaluation, "datetime", StudyClock)
+    collector = followup.openalex_collector(tmp_path / "raw")
+    topic = next(iter(evaluation.source.TOPICS))
+    error = "HTTP 500 (attempt 3/3)"
+    monkeypatch.setattr(evaluation, "openalex_collector", lambda _: collector)
+    monkeypatch.setattr(
+        collector, "fetch_raw_with_audit",
+        lambda *_args, **_kwargs: (SimpleNamespace(content=b"<html>Server error</html>"), 500, error),
+    )
+    evaluation.collect_labels(tmp_path, 2028, set(evaluation.source.TOPICS) - {topic})
+    [metadata] = (tmp_path / "raw").glob("*.meta.json")
+    record = json.loads(metadata.read_text())
+    assert record["http_status"] == 500 and record["error_message"] == error
+
+
+@pytest.mark.parametrize("key", [None, "TEST_ONLY_OPENALEX_KEY"])
+def test_openalex_key_is_optional_and_not_written_in_query_metadata(tmp_path, monkeypatch, key):
+    if key is None:
+        monkeypatch.delenv("OPENALEX_API_KEY", raising=False)
+    else:
+        monkeypatch.setenv("OPENALEX_API_KEY", key)
+    collector = followup.openalex_collector(tmp_path)
+    assert collector.session.params.get("api_key") == key
+    params = {"filter": "publication_year:2029"}
+    error = f"Transport error: {key}"
+    monkeypatch.setattr(collector, "fetch_raw_with_audit", lambda *args, **kwargs: (None, None, error))
+    _, _, persisted_error = followup.fetch_openalex(collector, "https://api.openalex.org/works", params)
+    assert persisted_error == (error if key is None else "Transport error: [redacted]")
+    assert params == {"filter": "publication_year:2029"}
+
+
+def test_public_pilot_anchor_is_byte_identical():
+    anchor = Path(__file__).resolve().parents[1] / "docs" / "prospective" / "2026-12-02-pilot"
+    lock_path = anchor / "freeze_manifest.json"
+    assert evaluation.sha256(lock_path) == "9effd0a6a762e7cd2d4f22b13d71f9cc007b9963e4b79756b6cdb571fb4f2ef0"
+    locked = json.loads(lock_path.read_bytes())["files_sha256"]
+    for filename in ("predictions.csv", "protocol.md"):
+        assert evaluation.sha256(anchor / filename) == locked[filename]
+    predictions = pd.read_csv(anchor / "predictions.csv")
+    assert len(predictions) == 90 and set(predictions.target_year) == {2028}
+
+
+@pytest.mark.parametrize(("stamp", "expected_error"), [
+    ("2030-06-30T23:59:59+00:00", "has not opened"),
+    ("2030-07-01T00:00:00+00:00", None),
+    ("2030-07-07T23:59:59+00:00", None),
+    ("2030-07-08T00:00:00+00:00", "has closed"),
+])
+def test_standard_label_collection_boundaries(tmp_path, frozen, monkeypatch, stamp, expected_error):
+    class StudyClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromisoformat(stamp)
+
+    package, digest = frozen
+    predictions, _ = evaluation.load_frozen(package, digest, 3)
+    monkeypatch.setattr(evaluation, "load_frozen", lambda *_args: (predictions.assign(target_year=2029), 2029))
+    monkeypatch.setattr(evaluation, "datetime", StudyClock)
+    calls = []
+    monkeypatch.setattr(evaluation, "collect_labels", lambda _path, year, _captured: calls.append(year))
+    directory = tmp_path / "labels"
+    if expected_error:
+        with pytest.raises(ValueError, match=expected_error):
+            evaluation.evaluate(package, digest, 3, directory, collect=True)
+        assert not calls and not directory.exists()
+    else:
+        evaluation.evaluate(package, digest, 3, directory, collect=True)
+        assert calls == [2029]
+        [result] = directory.glob("score-*/status.json")
+        assert json.loads(result.read_text())["evaluation_status"] == "PENDING_LABELS"
+
+
+def test_openalex_echoed_key_is_not_saved_as_a_raw_snapshot(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENALEX_API_KEY", "TEST_ONLY +KEY")
+    collector = followup.openalex_collector(tmp_path)
+    monkeypatch.setattr(
+        collector, "fetch_raw_with_audit",
+        lambda *_args, **_kwargs: (SimpleNamespace(content=b'{"api_key":"TEST_ONLY+%2BKEY"}'), 200, None),
+    )
+    response, status, error = followup.fetch_openalex(collector, "https://api.openalex.org/works", {})
+    assert response is None and status == 200 and error == "OpenAlex response echoed its API key"
