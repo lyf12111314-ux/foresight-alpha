@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "llm_agent_sample_20261202T030841Z_272da735555c_3eade70a",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22large+language+model+agent%22+OR+%22large+language+model+agents%22+OR+%22LLM+agent%22+OR+%22LLM+agents%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&sample=12&seed=2212&per_page=12&select=id%2Ctitle%2Cpublication_year%2Ctype",
+  "query_params": {
+    "filter": "title.search.exact:\"large language model agent\" OR \"large language model agents\" OR \"LLM agent\" OR \"LLM agents\",type:article|review,publication_year:2015-2025",
+    "sample": 12,
+    "seed": 2212,
+    "per_page": 12,
+    "select": "id,title,publication_year,type"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:41.940616",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "272da735555ca212057766d87caec637e75b03c7cf9029d7d444551246a909f3",
+  "snapshot_path": "data/stage2_benchmark/raw/llm_agent_sample_272da735555ca212.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/llm_agent_sample_20261202T030841Z_272da735555c_3eade70a.meta.json"
+}

@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "synthetic_biology_counts_20261202T030844Z_63fa48e76906_295420f8",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22synthetic+biology%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&group_by=publication_year",
+  "query_params": {
+    "filter": "title.search.exact:\"synthetic biology\",type:article|review,publication_year:2015-2025",
+    "group_by": "publication_year"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:44.848693",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "63fa48e769069f1a9d90c8df6a8ad185ae190635541605521f875a213ad3a574",
+  "snapshot_path": "data/stage2_benchmark/raw/synthetic_biology_counts_63fa48e769069f1a.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/synthetic_biology_counts_20261202T030844Z_63fa48e76906_295420f8.meta.json"
+}

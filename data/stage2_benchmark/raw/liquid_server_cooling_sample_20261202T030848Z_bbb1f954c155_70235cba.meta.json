@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "liquid_server_cooling_sample_20261202T030848Z_bbb1f954c155_70235cba",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%28%22liquid+cooling%22+OR+%22immersion+cooling%22%29+AND+%28%22data+center%22+OR+%22data+centers%22+OR+%22server%22+OR+%22servers%22%29%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&sample=12&seed=2212&per_page=12&select=id%2Ctitle%2Cpublication_year%2Ctype",
+  "query_params": {
+    "filter": "title.search.exact:(\"liquid cooling\" OR \"immersion cooling\") AND (\"data center\" OR \"data centers\" OR \"server\" OR \"servers\"),type:article|review,publication_year:2015-2025",
+    "sample": 12,
+    "seed": 2212,
+    "per_page": 12,
+    "select": "id,title,publication_year,type"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:48.524226",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "bbb1f954c1553dba40e98538ff4f98f85ddbb5f129dedd706900f2f4ba3ac6ba",
+  "snapshot_path": "data/stage2_benchmark/raw/liquid_server_cooling_sample_bbb1f954c1553dba.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/liquid_server_cooling_sample_20261202T030848Z_bbb1f954c155_70235cba.meta.json"
+}

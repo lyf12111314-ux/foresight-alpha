@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "embodied_ai_counts_20261202T030840Z_db21921f583e_f1a48606",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22embodied+artificial+intelligence%22+OR+%22embodied+AI%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&group_by=publication_year",
+  "query_params": {
+    "filter": "title.search.exact:\"embodied artificial intelligence\" OR \"embodied AI\",type:article|review,publication_year:2015-2025",
+    "group_by": "publication_year"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:40.408914",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "db21921f583e0afefb774b556dec8d8c9384d0c218555af92a1d39164d01fbc7",
+  "snapshot_path": "data/stage2_benchmark/raw/embodied_ai_counts_db21921f583e0afe.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/embodied_ai_counts_20261202T030840Z_db21921f583e_f1a48606.meta.json"
+}

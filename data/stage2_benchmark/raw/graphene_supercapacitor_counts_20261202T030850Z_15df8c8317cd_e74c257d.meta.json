@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "graphene_supercapacitor_counts_20261202T030850Z_15df8c8317cd_e74c257d",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22graphene%22+AND+%28%22supercapacitor%22+OR+%22supercapacitors%22%29%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&group_by=publication_year",
+  "query_params": {
+    "filter": "title.search.exact:\"graphene\" AND (\"supercapacitor\" OR \"supercapacitors\"),type:article|review,publication_year:2015-2025",
+    "group_by": "publication_year"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:50.098295",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "15df8c8317cd8064f8c28b1246fdd03244fda1635d79ed30dbcf8be6b6d777f9",
+  "snapshot_path": "data/stage2_benchmark/raw/graphene_supercapacitor_counts_15df8c8317cd8064.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/graphene_supercapacitor_counts_20261202T030850Z_15df8c8317cd_e74c257d.meta.json"
+}

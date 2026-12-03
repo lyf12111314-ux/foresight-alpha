@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "perovskite_solar_counts_20261202T030842Z_5758f4faec3e_163cc7b6",
+  "source_name": "OpenAlex",
+  "request_url": "https://api.openalex.org/works?filter=title.search.exact%3A%22perovskite+solar+cell%22+OR+%22perovskite+solar+cells%22%2Ctype%3Aarticle%7Creview%2Cpublication_year%3A2015-2025&group_by=publication_year",
+  "query_params": {
+    "filter": "title.search.exact:\"perovskite solar cell\" OR \"perovskite solar cells\",type:article|review,publication_year:2015-2025",
+    "group_by": "publication_year"
+  },
+  "http_status": 200,
+  "ingested_at_utc": "2026-12-02T03:08:42.466759",
+  "as_of_date": "2026-12-02",
+  "verified_first_available_at": null,
+  "quality_status": "UNVERIFIED",
+  "raw_sha256": "5758f4faec3ea0ff23a209f5fd0bfaf70c472e493c6ff22ed7b80d0f357d813e",
+  "snapshot_path": "data/stage2_benchmark/raw/perovskite_solar_counts_5758f4faec3ea0ff.raw.json",
+  "processor_code_version": "v1.2-p0-data-provenance",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "error_message": null,
+  "vintage_evidence_source": null,
+  "content_integrity_verified": true,
+  "source_authenticity_status": "REAL_HTTP_200_RESPONSE",
+  "historical_availability_status": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "meta_path": "data/stage2_benchmark/raw/perovskite_solar_counts_20261202T030842Z_5758f4faec3e_163cc7b6.meta.json"
+}
