@@ -294,3 +294,37 @@ def test_other_key_character_case_is_not_treated_as_the_secret(tmp_path, monkeyp
     monkeypatch.setattr(collector, "fetch_raw_with_audit", lambda *args, **kwargs: (response, 500, error))
     actual, status, actual_error = followup.fetch_openalex(collector, "https://api.openalex.org/works", {})
     assert actual is response and status == 500 and actual_error == error
+
+
+@pytest.mark.parametrize(("before", "after", "expected_date"), [
+    ("2030-07-01T23:59:59+00:00", "2030-07-02T00:00:01+00:00", "2030-07-02"),
+    ("2030-07-07T23:59:59+00:00", "2030-07-08T00:00:01+00:00", None),
+])
+def test_label_response_time_controls_window_and_snapshot_dates(tmp_path, monkeypatch, before, after, expected_date):
+    phase = {"returned": False}
+
+    class StudyClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromisoformat(after if phase["returned"] else before)
+
+    topic = next(iter(evaluation.source.TOPICS))
+
+    def fetch(*args, **kwargs):
+        phase["returned"] = True
+        return SimpleNamespace(content=b'{"meta":{"count":0,"groups_count":0},"group_by":[]}'), 200, None
+
+    monkeypatch.setattr(evaluation, "datetime", StudyClock)
+    monkeypatch.setattr(evaluation, "fetch_openalex", fetch)
+    evaluation.collect_labels(tmp_path, 2029, set(evaluation.source.TOPICS) - {topic})
+    metadata = list((tmp_path / "raw").glob("*.meta.json"))
+    if expected_date is None:
+        assert not metadata and not list((tmp_path / "raw").glob("*.raw.json"))
+    else:
+        assert len(metadata) == 1
+        record = json.loads(metadata[0].read_text())
+        assert record["as_of_date"] == expected_date
+        assert evaluation.utc_timestamp(record["ingested_at_utc"]) == datetime.fromisoformat(after)
+        labels = evaluation.read_labels(tmp_path, 2029, as_of=datetime(2030, 7, 9, tzinfo=timezone.utc))
+        assert labels.topic.tolist() == [topic]
+        assert labels.target_count.tolist() == [0]
