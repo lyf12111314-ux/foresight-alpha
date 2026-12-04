@@ -104,6 +104,9 @@ def collect_labels(directory, year, captured):
         if not start <= now < end:
             break
         response, status, error = fetch_openalex(collector, endpoint, params)
+        received_at = datetime.now(timezone.utc)
+        if not start <= received_at.date() < end:
+            break
         payload = response.content if response is not None else None
         if status == 200 and error is None and payload is not None:
             try:
@@ -112,8 +115,8 @@ def collect_labels(directory, year, captured):
                 error = f"Malformed annual aggregate: {exc}"
         collector.save_raw_response_snapshot(
             snapshot_dir=collector.snapshot_dir, request_url=endpoint, query_params=params,
-            http_status=status, raw_bytes=payload, as_of_date=now, file_prefix=topic,
-            error_message=error, historical_eligibility=source.ELIGIBILITY,
+            http_status=status, raw_bytes=payload, as_of_date=received_at.date(), file_prefix=topic,
+            ingested_at_utc=received_at.replace(tzinfo=None), error_message=error, historical_eligibility=source.ELIGIBILITY,
         )
 
 
