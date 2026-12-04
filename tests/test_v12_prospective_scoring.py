@@ -284,3 +284,13 @@ def test_pilot_start_must_be_in_window_and_before_issue(frozen, started, message
     lock_file.write_text(json.dumps(lock))
     with pytest.raises(ValueError, match=message):
         evaluation.load_frozen(package, evaluation.sha256(lock_file), 3)
+
+
+def test_other_key_character_case_is_not_treated_as_the_secret(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENALEX_API_KEY", "abc/def+ghi")
+    collector = followup.openalex_collector(tmp_path)
+    response = SimpleNamespace(content=b"ABC%2fDEF%2bGHI")
+    error = "HTTP 500: ABC%2fDEF%2bGHI"
+    monkeypatch.setattr(collector, "fetch_raw_with_audit", lambda *args, **kwargs: (response, 500, error))
+    actual, status, actual_error = followup.fetch_openalex(collector, "https://api.openalex.org/works", {})
+    assert actual is response and status == 500 and actual_error == error
