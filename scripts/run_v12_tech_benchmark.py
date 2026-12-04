@@ -19,7 +19,9 @@ FEATURES = ["log_volume", "velocity_1y", "velocity_3y", "acceleration"]
 MODELS = ("zero", "trend_1y", "trend_3y", "ridge", "poisson", "lightgbm")
 
 
-def build_panel(counts):
+def build_panel(counts, years=YEARS):
+    if len(years) < 4 or tuple(years) != tuple(range(years[0], years[-1] + 1)):
+        raise ValueError("Expected at least four consecutive observation years")
     if counts.empty or set(counts.historical_eligibility) != {ELIGIBILITY.value}:
         raise ValueError("Expected nonempty current-snapshot counts")
     if counts.duplicated(["topic", "year"]).any():
@@ -30,10 +32,10 @@ def build_panel(counts):
     rows = []
     for topic, group in counts.groupby("topic"):
         history = group.set_index("year").sort_index()
-        if tuple(history.index) != YEARS:
+        if tuple(history.index) != tuple(years):
             raise ValueError(f"{topic}: incomplete annual series")
         logs = np.log1p(history.papers_count)
-        for year in YEARS[3:]:
+        for year in years[3:]:
             velocity = logs[year] - logs[year - 1]
             for horizon in HORIZONS:
                 target_year = year + horizon
@@ -59,10 +61,45 @@ def split(panel, origin, horizon, label_lag=0):
     return train, test
 
 
-def walk_forward(panel, features=FEATURES, label_lag=0):
+def fit_fold(train, test, horizon, features=FEATURES):
+    x_train, x_test = train[features], test[features]
+    ridge = make_pipeline(StandardScaler(), Ridge(alpha=1.0))
+    ridge.fit(x_train, train.actual)
+    # Poisson rate with base count + 1 as an exposure. This fits the
+    # smoothed terminal count while making log rate the growth target.
+    poisson = make_pipeline(StandardScaler(), PoissonRegressor(alpha=0.1, max_iter=1000))
+    exposure = train.base_count + 1
+    poisson.fit(x_train, (train.target_count + 1) / exposure,
+                poissonregressor__sample_weight=exposure)
+    forecaster = LightGBMGrowthForecaster()
+    fitted = forecaster.fit_experimental(
+        x_train, {horizon: train.actual.to_numpy()}, dataset_version=ELIGIBILITY.value,
+    )
+    if fitted["model_stage"] != "EXPERIMENTAL" or fitted["is_verified"]:
+        raise RuntimeError("Unexpected LightGBM experiment status")
+    # Use the fitted regressor on the same feature vector, preserving
+    # log units and avoiding the production growth-multiple rounding.
+    regressor = forecaster.models[horizon]
+    estimates = {
+        "zero": np.zeros(len(test)),
+        "trend_1y": test.velocity_1y * horizon,
+        "trend_3y": test.velocity_3y * horizon,
+        "ridge": ridge.predict(x_test),
+        "poisson": np.log(poisson.predict(x_test)),
+        "lightgbm": regressor.predict(x_test.to_numpy()),
+    }
+    if not all(np.isfinite(values).all() for values in estimates.values()):
+        raise ValueError("Nonfinite forecast")
+    splitting_trees = sum(
+        tree["num_leaves"] > 1 for tree in regressor.booster_.dump_model()["tree_info"]
+    )
+    return estimates, splitting_trees
+
+
+def walk_forward(panel, features=FEATURES, label_lag=0, origins=ORIGINS):
     predictions, folds = [], []
     for horizon in HORIZONS:
-        for origin in ORIGINS:
+        for origin in origins:
             train, test = split(panel, origin, horizon, label_lag)
             status = "SCORED"
             if test.empty:
@@ -76,36 +113,8 @@ def walk_forward(panel, features=FEATURES, label_lag=0):
             if status != "SCORED":
                 continue
 
-            x_train, x_test = train[features], test[features]
-            ridge = make_pipeline(StandardScaler(), Ridge(alpha=1.0))
-            ridge.fit(x_train, train.actual)
-            # Poisson rate with base count + 1 as an exposure. This fits the
-            # smoothed terminal count while making log rate the growth target.
-            poisson = make_pipeline(StandardScaler(), PoissonRegressor(alpha=0.1, max_iter=1000))
-            exposure = train.base_count + 1
-            poisson.fit(x_train, (train.target_count + 1) / exposure,
-                        poissonregressor__sample_weight=exposure)
-            forecaster = LightGBMGrowthForecaster()
-            fitted = forecaster.fit_experimental(
-                x_train, {horizon: train.actual.to_numpy()}, dataset_version=ELIGIBILITY.value,
-            )
-            if fitted["model_stage"] != "EXPERIMENTAL" or fitted["is_verified"]:
-                raise RuntimeError("Unexpected LightGBM experiment status")
-            # Use the fitted regressor on the same feature vector, preserving
-            # log units and avoiding the production growth-multiple rounding.
-            regressor = forecaster.models[horizon]
-            estimates = {
-                "zero": np.zeros(len(test)),
-                "trend_1y": test.velocity_1y * horizon,
-                "trend_3y": test.velocity_3y * horizon,
-                "ridge": ridge.predict(x_test),
-                "poisson": np.log(poisson.predict(x_test)),
-                "lightgbm": regressor.predict(x_test.to_numpy()),
-            }
-            if not all(np.isfinite(values).all() for values in estimates.values()):
-                raise ValueError("Nonfinite forecast")
-            folds[-1]["lightgbm_splitting_trees"] = sum(
-                tree["num_leaves"] > 1 for tree in regressor.booster_.dump_model()["tree_info"]
+            estimates, folds[-1]["lightgbm_splitting_trees"] = fit_fold(
+                train, test, horizon, features,
             )
             keys = ["topic", "cohort", "origin", "horizon", "target_year", "actual"]
             for model, values in estimates.items():

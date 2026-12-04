@@ -1,0 +1,65 @@
+{
+  "issued_at_utc": "2026-12-02T08:44:33.935288+00:00",
+  "freeze_started_at_utc": "2026-12-02T08:44:33.879332+00:00",
+  "git_head": "f747fc02746ebee27b2423e295fc33c612a8b909",
+  "mode": "DELAYED_ORIGIN_PILOT",
+  "historical_eligibility": "CURRENT_SNAPSHOT_HISTORICAL_STATS",
+  "target_status": "NOT_MATURED",
+  "origin": 2025,
+  "horizons": [
+    3
+  ],
+  "topics": 15,
+  "model_versions": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1"
+  },
+  "folds": [
+    {
+      "horizon": 3,
+      "training_rows": 165,
+      "latest_training_target_year": 2025,
+      "lightgbm_splitting_trees": 60
+    }
+  ],
+  "files_sha256": {
+    "annual_counts.csv": "58f16b182d5d74965f1b384b84a9cec4c76a58a7cf45322c3e84ac2d0f7afaa0",
+    "features.csv": "fca13c9950ef1afdd1da759338e2240d64628b41ab32ddee8fb202b3d643d519",
+    "input_manifest.json": "88eb01191689824641a936f062852a928daadfc94aee7aab5897792b1323d446",
+    "predictions.csv": "010f619499b6f88a612b9d181b00f9f89a5974764c9228bbc194d2b589b5f83b",
+    "protocol.md": "1b6e5b88b2ca9be3d24cebc6a1252d5c555abcf93449f3dc600166ac801904f1",
+    "raw/alkaline_electrolyzer_original_counts_20261202T032025Z_d77ac38ac9d9_c34c4580.meta.json": "36f78e15ea9199bbf4d77e365ac8b82ad7aa74c1a96f71e2a6ec2bda8e8ddc4f",
+    "raw/alkaline_electrolyzer_original_counts_d77ac38ac9d979c7.raw.json": "d77ac38ac9d979c7e4a0e0d7cec6a0d2e9089ae2cae051a9f92a560dd82e0afe",
+    "raw/blockchain_pow_original_counts_20261202T032026Z_4d1aafe97a2d_ac4eb9ed.meta.json": "f62823cb51f0f13161c3ac833bc514de0fb11b3f0ee67b31ddeed0062bff29e8",
+    "raw/blockchain_pow_original_counts_4d1aafe97a2d5b1a.raw.json": "4d1aafe97a2d5b1a36f5a6ec076c8c2d7e37666d0ef48a2f7410a38e1b812f7e",
+    "raw/brain_computer_interface_original_counts_20261202T032023Z_8aff67b309d3_830ee1ee.meta.json": "7ba953994fc4384b95f83c1d915be5749291dfb4e259e6d5de857543541870dc",
+    "raw/brain_computer_interface_original_counts_8aff67b309d399ec.raw.json": "8aff67b309d399ecd1c7e73af915c82efcdc5310349003cd44cddbd04afaac38",
+    "raw/dye_sensitized_solar_original_counts_20261202T032027Z_c363ec56f518_bff08930.meta.json": "8d23dd2d05664a9eba5e60a49879b92c27229d5e47b8012ac192019bc230533a",
+    "raw/dye_sensitized_solar_original_counts_c363ec56f51884e7.raw.json": "c363ec56f51884e7f841a6310f5d59a418f5f24b6fb73960d6f055e792ac88ef",
+    "raw/embodied_ai_original_counts_20261202T032017Z_35e20d98d4bc_c5290d06.meta.json": "b155e2be7475c9fad84e55e0c470fee578c157bfee0d479b49c460f552486d9f",
+    "raw/embodied_ai_original_counts_35e20d98d4bcc10e.raw.json": "35e20d98d4bcc10e0e776d82a25888565c2afaff78593dd43cc4e45311bb1e15",
+    "raw/graphene_supercapacitor_original_counts_20261202T032025Z_70b03cfd8563_3805f805.meta.json": "3f9e8de9b7b6f7eb783e69d0237b1c68ec3ddd97d5f89c6cf8edb52ec908c182",
+    "raw/graphene_supercapacitor_original_counts_70b03cfd8563496e.raw.json": "70b03cfd8563496ebb4c029e951a14e8ceb6c72fc2d126d1198ac0bdfbbc50ce",
+    "raw/liquid_server_cooling_original_counts_079619c70a2a6d69.raw.json": "079619c70a2a6d69563ea3c4d6dc2db8b45d6838aca9cb19b397c44a16fe3bf7",
+    "raw/liquid_server_cooling_original_counts_20261202T032024Z_079619c70a2a_d2f15072.meta.json": "e42aadbe468104a99244dd2908549280052ab66811eef035757f24eb87547f1a",
+    "raw/llm_agent_original_counts_20261202T032021Z_2ecf711a43e2_4d90e1ae.meta.json": "2260e03c2b1ad1a8327de26c2f0a16914be683c98c756941722142560ca2cd33",
+    "raw/llm_agent_original_counts_2ecf711a43e2b7b9.raw.json": "2ecf711a43e2b7b90121868c2bc13c3805557cee24cb05fe2089a77d22b99d82",
+    "raw/metal_sls_original_counts_20261202T032026Z_24fd5d7a909e_4d617547.meta.json": "5080b5e8e5143815315c074907448c90c331381732a5d9525adaae17269bb03c",
+    "raw/metal_sls_original_counts_24fd5d7a909e41ef.raw.json": "24fd5d7a909e41efc6fc5100019db882c2202e7a38cd4d6d7ba660028484d3c5",
+    "raw/perovskite_solar_original_counts_20261202T032021Z_48d7aae1ab71_9275620c.meta.json": "1f0162faf45300f6eeb4a5fab56e028a6236f59c1e3ddd9bf2493dbb8df30d2a",
+    "raw/perovskite_solar_original_counts_48d7aae1ab711606.raw.json": "48d7aae1ab7116066c8c999cc1066fa0afe8042e7ece17f5ea1869d584c4a10c",
+    "raw/quantum_error_correction_original_counts_20261202T032023Z_d0199f7ad4e5_47d61fdd.meta.json": "75849ceffa5c86199747c90f552abe54e1d0f11fff11a585360d5cfa119f7c81",
+    "raw/quantum_error_correction_original_counts_d0199f7ad4e54dc5.raw.json": "d0199f7ad4e54dc54f56826aef0c7f641b2ea4fdcafd2bf08819d6fdf9390d8e",
+    "raw/sic_power_original_counts_20261202T032022Z_20d40c2c4ae1_d86208b1.meta.json": "9641090bed6dfe13bfafab5160822b46066b4c34eb85e3726f112d11e197943d",
+    "raw/sic_power_original_counts_20d40c2c4ae181ef.raw.json": "20d40c2c4ae181ef2d9c9273279cc98fcf601c551e1e12c3ccb7cbed8abed993",
+    "raw/solid_state_battery_original_counts_1393f32e2831d1f2.raw.json": "1393f32e2831d1f287e3685d60890123dbc575ab05f56884c09b9b7c6405907d",
+    "raw/solid_state_battery_original_counts_20261202T032015Z_1393f32e2831_34c6c6ba.meta.json": "e0e1c999922faf86bf5846f73f41a1af9200b20bee56547fa0d9e30f92891470",
+    "raw/synthetic_biology_original_counts_20261202T032022Z_7bcd8a1e8d3e_62aed908.meta.json": "6583bd00eb3c508e61fad4fc7543608a9558d85c22ca1a5826da813e4d056521",
+    "raw/synthetic_biology_original_counts_7bcd8a1e8d3eeaa9.raw.json": "7bcd8a1e8d3eeaa90e13eea60df3aa9fa025e5151511c801a6999e35e8160eaa",
+    "raw/vr_headset_optics_original_counts_20261202T032027Z_32b563285993_7c952b29.meta.json": "1bb9542f96d86fb3ee1b9d753e96e4dedf5b67dbf6fb2e6a6990aec0eacae0e9",
+    "raw/vr_headset_optics_original_counts_32b5632859937b0b.raw.json": "32b5632859937b0bf7e0aed81111e9a60b8a622c5a9c1fc0c2d0c1db703c8a06",
+    "training.csv": "c0bb92ccba7b738617bdac95db3c3c08405943f8f1559c947c18df5b40a26bd5"
+  }
+}
