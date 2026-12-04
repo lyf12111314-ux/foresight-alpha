@@ -32,6 +32,7 @@ def frozen(tmp_path):
     lock.write_text(json.dumps({
         "origin": 2025, "horizons": [3], "mode": "DELAYED_ORIGIN_PILOT",
         "issued_at_utc": "2026-12-02T08:44:33+00:00",
+        "freeze_started_at_utc": "2026-12-02T08:44:32+00:00",
         "files_sha256": {p.name: evaluation.sha256(p) for p in package.iterdir()},
     }))
     return package, evaluation.sha256(lock)
@@ -239,3 +240,47 @@ def test_openalex_echoed_key_is_not_saved_as_a_raw_snapshot(tmp_path, monkeypatc
     )
     response, status, error = followup.fetch_openalex(collector, "https://api.openalex.org/works", {})
     assert response is None and status == 200 and error == "OpenAlex response echoed its API key"
+
+
+@pytest.mark.parametrize("echo", ["abc%2fdef%2bghi", "abc%2Fdef%2bghi", r"abc\/def+ghi"])
+def test_encoded_secret_is_redacted_without_changing_key_case(tmp_path, monkeypatch, echo):
+    monkeypatch.setenv("OPENALEX_API_KEY", "abc/def+ghi")
+    collector = followup.openalex_collector(tmp_path)
+    monkeypatch.setattr(
+        collector, "fetch_raw_with_audit",
+        lambda *_args, **_kwargs: (SimpleNamespace(content=echo.encode()), 500, f"HTTP 500: {echo}"),
+    )
+    response, status, error = followup.fetch_openalex(collector, "https://api.openalex.org/works", {})
+    assert response is None and status == 500 and error == "HTTP 500: [redacted]"
+
+
+@pytest.mark.parametrize(("configured", "expected"), [(" \n\t", None), (" TEST_ONLY_KEY\n", "TEST_ONLY_KEY")])
+def test_api_key_configuration_trims_whitespace(tmp_path, monkeypatch, configured, expected):
+    monkeypatch.setenv("OPENALEX_API_KEY", configured)
+    collector = followup.openalex_collector(tmp_path)
+    assert collector.session.params.get("api_key") == expected
+    monkeypatch.setattr(
+        collector, "fetch_raw_with_audit",
+        lambda *_args, **_kwargs: (SimpleNamespace(content=b'{"count": 1}'), 200, None),
+    )
+    response, status, error = followup.fetch_openalex(collector, "https://api.openalex.org/works", {})
+    assert response is not None and status == 200 and error is None
+
+
+def test_issue_window_rejects_naive_time():
+    with pytest.raises(ValueError, match="explicit timezone"):
+        prospective.require_issue_window(2026, "STANDARD_PROSPECTIVE", datetime(2027, 7, 8, 2))
+
+
+@pytest.mark.parametrize(("started", "message"), [
+    ("2026-12-01T23:59:59+00:00", "issue window"),
+    ("2026-12-02T08:44:34+00:00", "started after"),
+])
+def test_pilot_start_must_be_in_window_and_before_issue(frozen, started, message):
+    package, _ = frozen
+    lock_file = package / "freeze_manifest.json"
+    lock = json.loads(lock_file.read_text())
+    lock["freeze_started_at_utc"] = started
+    lock_file.write_text(json.dumps(lock))
+    with pytest.raises(ValueError, match=message):
+        evaluation.load_frozen(package, evaluation.sha256(lock_file), 3)

@@ -40,6 +40,8 @@ def issue_window(origin, mode):
 
 
 def require_issue_window(origin, mode, timestamp):
+    if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+        raise ValueError("Issue timestamps must include an explicit timezone")
     start, end = issue_window(origin, mode)
     if not start <= timestamp.astimezone(timezone.utc).date() < end:
         raise ValueError(f"Freeze is outside the registered UTC issue window [{start}, {end})")

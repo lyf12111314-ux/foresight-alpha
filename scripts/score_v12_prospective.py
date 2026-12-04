@@ -42,11 +42,10 @@ def load_frozen(package, expected_sha256, horizon):
         raise ValueError("Horizon is outside the registered forecast batches")
     issued_at = utc_timestamp(lock["issued_at_utc"])
     require_issue_window(lock["origin"], lock["mode"], issued_at)
-    if lock["mode"] == "STANDARD_PROSPECTIVE":
-        started_at = utc_timestamp(lock["freeze_started_at_utc"])
-        require_issue_window(lock["origin"], lock["mode"], started_at)
-        if started_at > issued_at:
-            raise ValueError("Freeze started after its stated issue time")
+    started_at = utc_timestamp(lock["freeze_started_at_utc"])
+    require_issue_window(lock["origin"], lock["mode"], started_at)
+    if started_at > issued_at:
+        raise ValueError("Freeze started after its stated issue time")
     predictions = pd.read_csv(package / "predictions.csv").query("horizon == @horizon").copy()
     keys = {(topic, model) for topic in source.TOPICS for model in benchmark.MODELS}
     if (len(predictions) != len(keys) or set(zip(predictions.topic, predictions.model)) != keys

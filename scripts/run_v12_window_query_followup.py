@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote, quote_plus
@@ -54,7 +55,7 @@ def request_params(kind, query, bounds):
 
 def openalex_collector(snapshot_dir):
     collector = OpenAlexCollector(snapshot_dir=str(snapshot_dir))
-    if key := os.getenv("OPENALEX_API_KEY"):
+    if key := os.getenv("OPENALEX_API_KEY", "").strip():
         collector.session.params["api_key"] = key
     return collector
 
@@ -63,11 +64,18 @@ def fetch_openalex(collector, endpoint, params):
     response, status, error = collector.fetch_raw_with_audit(endpoint, params=params)
     key = collector.session.params.get("api_key")
     if key:
-        forms = {key, quote(key, safe=""), quote_plus(key, safe="")}
+        forms = {re.escape(key), re.escape(json.dumps(key)[1:-1]),
+                 re.escape(json.dumps(key)[1:-1].replace("/", r"\/"))}
+        for encoded in (quote(key, safe=""), quote_plus(key, safe="")):
+            parts = re.split(r"(%[0-9A-Fa-f]{2})", encoded)
+            forms.add("".join(
+                "(?i:" + part + ")" if re.fullmatch(r"%[0-9A-Fa-f]{2}", part)
+                else re.escape(part) for part in parts
+            ))
+        pattern = re.compile("|".join(sorted(forms, key=len, reverse=True)))
         if error:
-            for form in forms:
-                error = error.replace(form, "[redacted]")
-        if response is not None and any(form.encode() in response.content for form in forms):
+            error = pattern.sub("[redacted]", error)
+        if response is not None and pattern.search(response.content.decode("utf-8", errors="replace")):
             return None, status, error or "OpenAlex response echoed its API key"
     return response, status, error
 
